@@ -1,0 +1,50 @@
+{
+  "appliance": "fridge",
+  "target_horizon": "next_minute",
+  "model_type": "RidgeRegression",
+  "best_alpha": 1,
+  "n_features": 15,
+  "dataset_sizes": {
+    "train": 58794,
+    "validation": 10386,
+    "test": 12279
+  },
+  "metrics": {
+    "train": {
+      "mae": 8.488358041731717,
+      "rmse": 19.03010652198246,
+      "baseline_mae": 5.463321623572462,
+      "relative_improvement_percent": -55.369912785423494
+    },
+    "validation": {
+      "mae": 6.187712554048012,
+      "rmse": 9.339319175945368,
+      "baseline_mae": 1.1067195682596307,
+      "relative_improvement_percent": -459.1039258281559
+    },
+    "test": {
+      "mae": 2.897314828103864,
+      "rmse": 4.748044784564638,
+      "baseline_mae": 0.3835885859573972,
+      "relative_improvement_percent": -655.318310859659
+    }
+  },
+  "feature_names": [
+    "power",
+    "voltage",
+    "current",
+    "frequency",
+    "power_factor",
+    "hour_sin",
+    "hour_cos",
+    "dow_sin",
+    "dow_cos",
+    "power_lag_1",
+    "power_lag_2",
+    "power_lag_5",
+    "power_roll_mean_5",
+    "power_roll_std_5",
+    "power_diff"
+  ],
+  "trained_at": "2026-10-19T22:10:53.718834"
+}

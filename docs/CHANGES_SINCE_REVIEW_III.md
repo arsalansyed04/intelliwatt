@@ -1,0 +1,2 @@
+# Changes since Review III
+BUILD_SPEC describes the intended change from an ESP32-served dashboard and offline synthetic-data ML to ESP32 + Spring Boot + MySQL + FastAPI + React with real-data evaluation, recommendations and server-verified rewards. This deliverable is a partial React/Spring Boot vertical slice. It does not claim full completion of the target architecture. Earlier synthetic metrics are retired and not directly comparable; reward verification, full ML scoring, firmware deltas and rig tests remain pending.

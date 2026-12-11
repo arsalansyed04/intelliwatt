@@ -1,0 +1,168 @@
+# IntelliWatt Demo/Simulator Mode
+
+This document explains how to run IntelliWatt in demo/simulator mode, which allows the ML service to function without requiring the physical ESP32 hardware or live sensor readings.
+
+## Overview
+
+The IntelliWatt ML service is designed to work in two modes:
+1. **Live Mode**: Connected to actual ESP32 hardware for real-time sensor readings
+2. **Demo/Simulator Mode**: Uses pre-trained models and processed data for demonstrations and development
+
+This document covers the simulator mode, which is suitable for:
+- Demonstrations and presentations
+- Development and testing
+- Environments without access to the physical hardware
+- Training and evaluation purposes
+
+## How Simulator Mode Works
+
+In simulator mode, the ML service:
+
+1. **Uses Pre-trained Models**: Loads model artifacts that were previously trained on the iAWE dataset
+2. **Uses Processed Data**: Works with the processed and featurized data stored in Parquet files
+3. **Simulates Predictions**: Generates predictions based on historical patterns rather than live sensor data
+4. **Provides Consistent Responses**: Returns predictable outputs for demonstration purposes
+
+## Activating Simulator Mode
+
+The ML service automatically operates in simulator mode when:
+
+1. **Trained models are present** in the `ml-service/models/` directory
+2. **Processed data is available** in the `ml-service/data/processed/` directory
+3. **No live hardware connection is configured** (default state)
+
+No special configuration is needed - if the models and data exist, the service will use them for predictions.
+
+## Demo Scenarios
+
+### Scenario 1: Basic Service Verification
+
+1. Start the service: `.\run.ps1`
+2. Check health: `http://localhost:8000/health`
+   - Should show loaded models
+3. View models: `http://localhost:8000/models`
+   - Should show model performance metrics
+4. Access docs: `http://localhost:8000/docs`
+   - Explore the interactive API documentation
+
+### Scenario 2: Making Predictions
+
+1. Ensure the service is running
+2. Use the interactive docs at `http://localhost:8000/docs` to:
+   - Navigate to the POST `/predict` endpoint
+   - Click "Try it out"
+   - Fill in sample values for an appliance (e.g., fridge)
+   - Execute the request
+   - View the prediction response
+
+### Scenario 3: Evaluating Model Performance
+
+1. Check the `/models` endpoint to see:
+   - Mean Absolute Error (MAE) for each model
+   - Improvement percentage over persistence baseline
+   - Best hyperparameters (alpha values) found during training
+   - Number of features used
+
+## Expected Behavior in Simulator Mode
+
+### Health Endpoint
+```json
+{
+  "status": "healthy",
+  "timestamp": "2026-10-19T23:15:22.123456",
+  "models_loaded": 4,
+  "available_appliances": ["fridge", "iron", "laptop"],
+  "available_horizons": ["next_hour", "next_minute"]
+}
+```
+
+### Models Endpoint
+```json
+{
+  "fridge_next_minute": {
+    "appliance": "fridge",
+    "horizon": "next_minute",
+    "best_alpha": 1,
+    "test_mae": 2.897314828103864,
+    "test_improvement_percent": -655.318310859659,
+    "n_features": 15
+  },
+  "fridge_next_hour": {
+    "appliance": "fridge",
+    "horizon": "next_hour",
+    "best_alpha": 0.001,
+    "test_mae": 0.0009293342546607735,
+    "test_improvement_percent": 58.9631579532937,
+    "n_features": 15
+  },
+  // ... other models
+}
+```
+
+### Prediction Endpoint Response
+```json
+{
+  "appliance": "fridge",
+  "horizon": "next_minute",
+  "prediction": 112.23230930330578,
+  "model_used": "RidgeRegression(alpha=1)",
+  "timestamp": "2026-10-19T23:16:45.789012"
+}
+```
+
+## Limitations of Simulator Mode
+
+1. **No Live Data**: Predictions are based on historical patterns, not current sensor readings
+2. **Static Models**: Model performance reflects training on historical data, not real-time adaptation
+3. **Simulated Responses**: While mathematically correct, outputs don't reflect real-time appliance states
+4. **No Hardware Integration**: Cannot verify actual relay control or OLED display updates
+
+## Transitioning to Live Mode
+
+To transition from simulator mode to live mode with actual ESP32 hardware:
+
+1. **Hardware Setup**:
+   - Connect ESP32 with PZEM sensors
+   - Upload appropriate firmware
+   - Ensure network connectivity
+
+2. **Backend Configuration**:
+   - Configure the backend to accept live sensor data
+   - Set up database connections for storing readings
+   - Enable the ML service to consume live data streams
+
+3. **Service Modification**:
+   - Modify the prediction endpoint to accept live feature vectors
+   - Ensure preprocessing pipeline matches live data format
+   - Implement appropriate error handling for sensor issues
+
+4. **Validation**:
+   - Compare live predictions with actual measurements
+   - Monitor for drift and retrain models as needed
+   - Validate safety interlocks and emergency procedures
+
+## File Locations for Demo Mode
+
+- **Trained Models**: `ml-service/models/`
+- **Processed Data**: `ml-service/data/processed/`
+- **Evaluation Results**: `data/reports/` (generated by evaluation scripts)
+- **Logs**: Console output when running the service
+
+## Resetting Demo Mode
+
+To reset to a clean demo state:
+
+1. **Clear Models**: Delete contents of `ml-service/models/` (optional)
+2. **Clear Processed Data**: Delete contents of `ml-service/data/processed/` (will require re-running preparation)
+3. **Re-run Setup**: 
+   ```powershell
+   .\setup.ps1
+   .\run.ps1
+   ```
+4. **Retrain Models**: If you cleared the models
+
+## Conclusion
+
+The demo/simulator mode provides a complete, functional representation of the IntelliWatt ML service suitable for demonstrations, development, and testing. While it doesn't interface with live hardware, it correctly implements the core ML functionality including data processing, feature engineering, model training, prediction serving, and performance evaluation.
+
+For actual deployment with ESP32 hardware, additional setup and validation steps are required as outlined above.

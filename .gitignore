@@ -1,0 +1,35 @@
+# secrets / local config
+.env
+backend/.env
+firmware/esp32_pzem_monitor/config.h
+
+# backend
+backend/target/
+backend/data/
+backend/.tools/
+*.mv.db
+*.trace.db
+
+# frontend
+frontend/node_modules/
+frontend/dist/
+frontend/coverage/
+
+# python
+__pycache__/
+*.pyc
+.venv/
+venv/
+.pytest_cache/
+*.egg-info/
+
+# datasets (download separately, see docs/ML.md)
+data/raw/
+data/processed/
+
+# editors / OS
+.vscode/
+.idea/
+.claude/
+.DS_Store
+Thumbs.db

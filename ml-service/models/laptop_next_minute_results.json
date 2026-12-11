@@ -1,0 +1,50 @@
+{
+  "appliance": "laptop",
+  "target_horizon": "next_minute",
+  "model_type": "RidgeRegression",
+  "best_alpha": 0.001,
+  "n_features": 15,
+  "dataset_sizes": {
+    "train": 30413,
+    "validation": 5377,
+    "test": 6386
+  },
+  "metrics": {
+    "train": {
+      "mae": 1.6576603594278743,
+      "rmse": 4.166308679003454,
+      "baseline_mae": 1.5153677147400344,
+      "relative_improvement_percent": -9.389974677680827
+    },
+    "validation": {
+      "mae": 2.069499848998306,
+      "rmse": 5.048881524996263,
+      "baseline_mae": 1.5920638703816292,
+      "relative_improvement_percent": -29.988494023310245
+    },
+    "test": {
+      "mae": 1.8797167697014134,
+      "rmse": 4.248049024174113,
+      "baseline_mae": 1.5186038374527333,
+      "relative_improvement_percent": -23.779271679860997
+    }
+  },
+  "feature_names": [
+    "power",
+    "voltage",
+    "current",
+    "frequency",
+    "power_factor",
+    "hour_sin",
+    "hour_cos",
+    "dow_sin",
+    "dow_cos",
+    "power_lag_1",
+    "power_lag_2",
+    "power_lag_5",
+    "power_roll_mean_5",
+    "power_roll_std_5",
+    "power_diff"
+  ],
+  "trained_at": "2026-10-19T22:15:29.408229"
+}
