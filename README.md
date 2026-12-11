@@ -6,6 +6,10 @@ appliance draws, protects it with a relay, sends readings to a backend, stores t
 B.Tech (Electronics and Computer Engineering) project, VIT Chennai, 2026, by Syed Arsalan, Aditya Mishra and Aditya
 Dwivedi. Guide: Dr. Senthil Kumar A M.
 
+<p align="center">
+  <img src="docs/images/rig-prototype.jpg" alt="IntelliWatt hardware prototype: dual socket, PZEM-004T, relay, ESP32, OLED and push button on a board" width="640">
+</p>
+
 ```mermaid
 flowchart LR
   PZEM[PZEM-004T v3<br/>V, I, P, E, f, PF] -->|UART2 Modbus-RTU 9600| ESP[ESP32<br/>local relay protection<br/>OLED, LEDs, ring buffer]
@@ -90,6 +94,37 @@ with credentials removed, in `firmware/legacy/`.
 | Relay IN | 26 |
 | LEDs green / blue / red | 32 / 33 / 25 |
 | Button | 27 |
+
+## Hardware
+
+### Circuit diagram
+
+![Block-level circuit diagram: AC mains through the PZEM-004T v3 and relay module to the appliance, with the ESP32 on UART2 and a 220 V to 5 V supply](docs/images/circuit-diagram.png)
+
+> The diagram shows the relay on **GPIO4**, while the firmware drives **GPIO26**. Check which one your board is wired
+> to and change `RELAY_PIN` if needed (see [docs/HARDWARE.md](docs/HARDWARE.md)). Fuse/MCB and enclosure are omitted
+> from the diagram for clarity.
+
+### Wiring illustration
+
+![Wiring illustration: protection, CT on the live wire, PZEM-004T, relay, dual socket, AC-DC supply, ESP32 with OLED and push button](docs/images/wiring-illustration.png)
+
+### The prototype
+
+<p>
+  <img src="docs/images/rig-photo-1.jpg" alt="Prototype rig, angled view" width="380">
+  <img src="docs/images/rig-photo-2.jpg" alt="Prototype rig, second angled view" width="380">
+</p>
+
+### Dashboards
+
+React dashboard (this repository's `frontend/`). The badges show these readings came from the simulator:
+
+![IntelliWatt React dashboard overview](docs/images/dashboard.jpg)
+
+Review III local page served by the ESP32 itself (`firmware/legacy/`), showing live PZEM readings and relay control:
+
+![ESP32 local dashboard with voltage, current, power, energy, frequency, power factor and relay buttons](docs/images/esp32-local-dashboard.jpg)
 
 > **Mains safety.** This rig switches 230 V. Build it only inside an enclosure with an upstream fuse/MCB, never work
 > on live wiring, and do not treat the firmware trip as certified protection. See [docs/HARDWARE.md](docs/HARDWARE.md).
