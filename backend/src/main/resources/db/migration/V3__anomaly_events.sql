@@ -1,0 +1,2 @@
+-- Anomaly episodes recorded by the backend's rolling-window MAD detector (AnomalyService).
+CREATE TABLE anomaly_events(id BIGINT PRIMARY KEY AUTO_INCREMENT,appliance_id BIGINT NOT NULL,start_ts DATETIME(3) NOT NULL,end_ts DATETIME(3) NOT NULL,sample_count INT NOT NULL DEFAULT 1,peak_feature VARCHAR(20) NOT NULL,peak_value DOUBLE NOT NULL,peak_z DOUBLE NOT NULL,threshold DOUBLE NOT NULL,window_samples INT NOT NULL,source VARCHAR(20) NOT NULL,created_at DATETIME(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3),KEY idx_anomaly_appliance_end(appliance_id,end_ts));

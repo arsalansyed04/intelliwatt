@@ -7,8 +7,8 @@ Implements Listing G.2 / Section 7.8 of the project report:
 * robust z-score = |x - m| / s; a row's score is the maximum over its features
 * decision threshold = max(3.0, 95th percentile of the fitted scores)
 
-Status: offline method. It is NOT wired into the backend or dashboard yet
-(see docs/IMPLEMENTATION_STATUS.md).
+Status: offline method for fitting on history. The live version of the same rules runs in the
+backend (backend/.../MadScorer.java, AnomalyService.java; see docs/ANOMALY_DETECTION.md).
 """
 
 from __future__ import annotations

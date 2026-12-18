@@ -28,7 +28,8 @@ Paths can be overridden with `INTELLIWATT_DATA_DIR`, `INTELLIWATT_PROCESSED_DIR`
 
 ## Integration status
 
-The backend checks the ML service through `/health` and `/models` only. Forecast, anomaly and health scores are
+The backend checks the ML service through `/health` and `/models` only. Anomaly detection runs inside the backend
+itself with the same MAD rules (see [ANOMALY_DETECTION.md](ANOMALY_DETECTION.md)). Forecast and health scores are
 **not** wired end to end, and the dashboard never invents a forecast when scoring is unavailable.
 
 ## Known inconsistencies (kept visible on purpose)

@@ -3,7 +3,8 @@
 - Authentication/JWT and user isolation are not implemented. Keep this development server local.
 - The demo device uses a known local key for simulator convenience; replace with random per-device keys and hash storage before hardware use.
 - Reward verification and redemption are not implemented; no points are awarded.
-- ML health is checked, but scoring/precaution/health inference is not wired end-to-end.
+- ML health is checked, but forecast/precaution/health inference is not wired end-to-end.
+- Anomaly flags are statistical (rolling-window MAD), not fault diagnoses. A cyclic appliance (fridge compressor, iron thermostat) switching on after a long idle spell can be flagged until the window adapts. Not yet validated on the physical rig.
 - Simulator values are synthetic and labelled SIMULATOR.
 - Firmware is unchanged, uncompiled and unflashed.
 - Analytics estimates energy by cumulative Wh differences within the query window; counter resets/wraps and boundary behavior need more tests.

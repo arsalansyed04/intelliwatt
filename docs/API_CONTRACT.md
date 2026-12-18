@@ -10,14 +10,15 @@ Base URL: `http://localhost:8080`.
 | GET | `/api/appliances/{id}/live` | Latest reading and metadata |
 | GET | `/api/appliances/{id}/readings?hours=24&source=SIMULATOR` | Reading history |
 | GET | `/api/appliances/{id}/analytics?hours=24` | Energy delta, tariff estimate, peak power and hourly profile |
-| GET | `/api/appliances/{id}/ai` | Actual series and ML reachability; scoring is explicitly unavailable |
+| GET | `/api/appliances/{id}/ai` | Actual series, ML reachability, anomaly events (24 h) and detector state; forecast scoring is explicitly unavailable |
+| GET | `/api/appliances/{id}/anomalies?hours=24` | Anomaly episodes (max 200, newest first) and detector state; 404 for unknown appliance |
 | GET | `/api/appliances/{id}/recommendations` | Active advisory list |
 | POST | `/api/recommendations/{id}/dismiss` | Dismiss advisory |
 | POST | `/api/recommendations/{id}/commit` | Commit advisory only; reward-eligible commit is rejected |
 | GET | `/api/wallet` | Ledger balance and rows |
 | GET | `/api/store/items` | Virtual reward items |
 | POST | `/api/devices/{id}/commands` | Queue command; not proof of physical execution |
-| POST | `/api/device-readings` | Device ingestion; requires `X-Device-Key` |
+| POST | `/api/device-readings` | Device ingestion; requires `X-Device-Key`. Response: `accepted`, `duplicate`, `commands`, and (new readings only) `anomaly` = `{warmingUp, anomalous, robustZ, threshold, leadingFeature, windowSamples}` |
 | POST | `/api/simulator/tick?count=1` | Insert clearly labelled simulator readings |
 
 Live readings/history use REST polling every 2 seconds; no WebSocket/SSE is used for the browser.

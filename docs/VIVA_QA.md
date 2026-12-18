@@ -4,7 +4,7 @@
 3. Is health score a safety certification? No, analytical only.
 4. Does simulator data prove hardware works? No, it tests software paths only.
 5. Are rewards implemented? Server-side verification is not implemented; no points are awarded.
-6. Does ML health prove forecasting works? No, the scoring routes are not integrated.
+6. Does ML health prove forecasting works? No, the forecast scoring routes are not integrated. Anomaly detection is integrated: the backend scores every reading against a rolling window in memory.
 7. Has firmware been tested? No firmware changes or physical tests were performed.
 8. Is MySQL verified? No; default profile is H2 and MySQL is the target.
 9. Does a queued relay command prove execution? No; physical acknowledgement is required.

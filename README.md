@@ -44,7 +44,8 @@ The project report separates what is built from what has been shown to work, and
 | MySQL profile | Configured; not fully verified |
 | React dashboard with provenance badges and offline states | Implemented |
 | ML service: saved Ridge models, `/health`, `/models`, `/predict` | Implemented |
-| Forecast / anomaly / health scores in the dashboard | **Not integrated end to end** |
+| Live anomaly detection (rolling-window MAD on power, current, voltage) | Implemented in the backend and shown on AI insights; tested with simulated and posted readings, not yet on the rig |
+| Forecast / health scores in the dashboard | **Not integrated end to end** |
 | Remote relay commands | Queue only; delivery and acknowledgement missing |
 | IntelliPoints rewards | Formula only (`ml-service/intelliwatt_ml/rewards.py`); no points are awarded |
 | Authentication, device provisioning, TLS | Not implemented: keep the backend on a trusted local network |
@@ -135,11 +136,12 @@ Review III local page served by the ESP32 itself (`firmware/legacy/`), showing l
 |---|---|---|
 | GET | `/api/health`, `/api/system/status` | Backend, database and ML status |
 | GET | `/api/appliances`, `/api/appliances/{id}/live`, `/readings`, `/analytics` | Inventory, latest reading, history, energy / cost / peak |
-| GET | `/api/appliances/{id}/ai` | ML service status; no fabricated forecasts |
+| GET | `/api/appliances/{id}/ai` | ML service status, anomaly events; no fabricated forecasts |
+| GET | `/api/appliances/{id}/anomalies?hours=24` | Anomaly episodes and the detector's current baseline ([docs/ANOMALY_DETECTION.md](docs/ANOMALY_DETECTION.md)) |
 | GET / POST | `/api/appliances/{id}/recommendations`, `/api/recommendations/{id}/dismiss`, `/commit` | Rule-backed advisories |
 | GET | `/api/wallet`, `/api/store/items` | Ledger view; no points awarded |
 | POST | `/api/devices/{id}/commands` | Queued only |
-| POST | `/api/device-readings` | Device ingestion with `X-Device-Key`, deduplicated on (device, boot, seq) |
+| POST | `/api/device-readings` | Device ingestion with `X-Device-Key`, deduplicated on (device, boot, seq); response includes the reading's anomaly score |
 | POST | `/api/simulator/tick` | Synthetic `SIMULATOR` readings |
 
 Details: [docs/API_CONTRACT.md](docs/API_CONTRACT.md). Swagger UI runs at http://localhost:8080/swagger-ui.html.
